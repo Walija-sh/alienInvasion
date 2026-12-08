@@ -6,4 +6,6 @@ class Settings():
         self.screen_height=600
         # orginal grey 230,230,230
         self.bg_color=(19,38,92)
+        # settings
+        self.ship_speed_factor = 1.5
         

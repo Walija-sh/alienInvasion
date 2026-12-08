@@ -13,12 +13,15 @@ def run_game():
     pygame.display.set_caption('Alien Invasion')
 
     # make a ship, not it loop cuz we dont wanna create instance again and again
-    ship=Ship(screen)
+    ship=Ship(ai_settings,screen)
 
     # start the main loop for the game
     while True:
         # watch for keyboard and mouse events
-        gf.check_events()
+        gf.check_events(ship)
+
+        # manages ship position
+        ship.update()
         
         # manages screen
         gf.update_screen(ai_settings,screen,ship)

@@ -3,8 +3,9 @@ import pygame
 class Ship():
     """Initialize the ship and set its starting position."""
     #  self ref and screen where we will draw ship
-    def __init__(self,screen):
+    def __init__(self,ai_settings,screen):
         self.screen=screen
+        self.ai_settings=ai_settings
 
         # load the ship image and get it rect
         # returns surface representing ship
@@ -17,6 +18,26 @@ class Ship():
         # positioning the ship
         self.rect.centerx=self.screen_rect.centerx
         self.rect.bottom=self.screen_rect.bottom
+
+        # Store a decimal value for the ship's center.
+        self.center=float(self.rect.centerx)
+        
+
+        # movement flag
+        self.moving_right=False
+        self.moving_left=False
+
+    def update(self):
+        """Update the ship's position based on the movement flag."""
+        # Update the ship's center value, not the rect.
+        if self.moving_right and self.rect.centerx < self.screen_rect.right:
+            # move ship to the right
+            self.center+=self.ai_settings.ship_speed_factor
+        if self.moving_left and self.rect.centerx > 0:
+            # move ship to the left
+            self.center-=self.ai_settings.ship_speed_factor
+        # Update rect object from self.center.
+        self.rect.centerx=self.center
 
     def blitMe(self):
         """Draw the ship at its current location.,position which we set above"""
