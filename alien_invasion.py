@@ -2,11 +2,14 @@
 import sys
 import pygame
 
+from settings import Settings
+
 def run_game():
-    # initializes game and create screen object with bg settings
+    # initializes game, settings and create screen object with bg settings
     pygame.init()
+    ai_settings=Settings()
     # tuple to set dimensions of game window, create display window called screen
-    screen=pygame.display.set_mode((1200,600))
+    screen=pygame.display.set_mode((ai_settings.screen_width,ai_settings.screen_height))
     pygame.display.set_caption('Alien Invasion')
 
     # setting the background color
@@ -21,7 +24,7 @@ def run_game():
                 sys.exit()
         
         # Redraw the screen during each pass through the loop.
-        screen.fill(bg_color)
+        screen.fill(ai_settings.bg_color)
 
         # make the most recently drawn screen visibile
         pygame.display.flip()
