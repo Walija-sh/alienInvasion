@@ -1,8 +1,8 @@
-# sys module to exit game when player quits
-import sys
 import pygame
 
 from settings import Settings
+from ship import Ship
+import game_functions as gf
 
 def run_game():
     # initializes game, settings and create screen object with bg settings
@@ -12,21 +12,15 @@ def run_game():
     screen=pygame.display.set_mode((ai_settings.screen_width,ai_settings.screen_height))
     pygame.display.set_caption('Alien Invasion')
 
-    # setting the background color
-    bg_color = (230, 230, 230)
+    # make a ship, not it loop cuz we dont wanna create instance again and again
+    ship=Ship(screen)
 
     # start the main loop for the game
     while True:
         # watch for keyboard and mouse events
-        # acess the event through pygame.event.get()
-        for event in pygame.event.get():
-            if event.type == pygame.QUIT:
-                sys.exit()
+        gf.check_events()
         
-        # Redraw the screen during each pass through the loop.
-        screen.fill(ai_settings.bg_color)
-
-        # make the most recently drawn screen visibile
-        pygame.display.flip()
+        # manages screen
+        gf.update_screen(ai_settings,screen,ship)
 
 run_game()
