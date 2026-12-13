@@ -27,14 +27,8 @@ def run_game():
         # manages ship position
         ship.update()
 
-        # manages bullet position, calling update on group auto call update on each sprite aka single instance
-        bullets.update()
-
-        # Get rid of bullets that have disappeared.
-        for bullet in bullets.copy():
-            if bullet.rect.bottom <= 0:
-                bullets.remove(bullet)
-        # print(len(bullets))
+        # update bullets position
+        gf.update_bullets(bullets)
         
         # manages screen and now bullets as well
         gf.update_screen(ai_settings,screen,ship,bullets)
