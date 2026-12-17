@@ -39,7 +39,7 @@ class Ship():
         # Update rect object from self.center.
         self.rect.centerx=self.center
 
-    def blitMe(self):
+    def blitme(self):
         """Draw the ship at its current location.,position which we set above"""
         # blit(game_element_surface,position/location)
         self.screen.blit(self.image,self.rect)

@@ -19,6 +19,13 @@ def run_game():
     # make a group to store bullets in
     bullets=Group()
 
+    # Make group of aliens.
+    aliens=Group()
+
+    # Create the fleet of aliens.
+    gf.create_fleet(ai_settings,screen,ship,aliens)
+
+
     # start the main loop for the game
     while True:
         # watch for keyboard and mouse events and now spacebar event for bullets
@@ -30,7 +37,7 @@ def run_game():
         # update bullets position
         gf.update_bullets(bullets)
         
-        # manages screen and now bullets as well
-        gf.update_screen(ai_settings,screen,ship,bullets)
+        # manages screen and now bullets as well and now aliens fleet
+        gf.update_screen(ai_settings,screen,ship,aliens,bullets)
 
 run_game()
