@@ -68,7 +68,7 @@ def update_screen(ai_settings,screen,ship,aliens,bullets):
     # make the most recently drawn screen visibile
     pygame.display.flip()
 
-def update_bullets(bullets):
+def update_bullets(ai_settings,screen,ship,aliens,bullets):
     """Update position of bullets and get rid of old bullets."""
     # manages bullet position, calling update on group auto call update on each sprite aka single instance
     bullets.update()
@@ -78,6 +78,23 @@ def update_bullets(bullets):
         if bullet.rect.bottom <= 0:
             bullets.remove(bullet)
     # print(len(bullets))
+
+    # check for collision and repopulating fleet
+    check_bullet_alien_collisions(ai_settings,screen,ship,aliens,bullets)
+
+    
+
+def check_bullet_alien_collisions(ai_settings,screen,ship,aliens,bullets):
+    """Respond to bullet-alien collisions."""
+    # Check for any bullets that have hit aliens.
+    # If so, get rid of the bullet and the alien.
+    collisions=pygame.sprite.groupcollide(bullets,aliens,True,True)
+
+    if len(aliens) == 0:
+        # Destroy existing bullets and create new fleet.
+        # empty removes remaining sprites from group
+        bullets.empty()
+        create_fleet(ai_settings,screen,ship,aliens)
 
 def get_number_aliens_x(ai_settings,alien_width):
     """Determine the number of aliens that fit in a row."""
@@ -130,7 +147,7 @@ def change_fleet_direction(ai_settings,aliens):
         alien.rect.y += ai_settings.fleet_drop_speed
     ai_settings.fleet_direction *= -1
 
-def update_aliens(ai_settings,aliens):
+def update_aliens(ai_settings,ship,aliens):
     """
     Check if the fleet is at an edge,
       and then update the postions of all aliens in the fleet.
@@ -138,3 +155,7 @@ def update_aliens(ai_settings,aliens):
     check_fleet_edges(ai_settings,aliens)
     #  since aliens is group, update method will be auto call on each sprite or instance
     aliens.update()
+
+    # Look for alien-ship collisions.
+    if pygame.sprite.spritecollideany(ship,aliens):
+        print("Ship got hit!!!")

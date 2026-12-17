@@ -35,10 +35,10 @@ def run_game():
         ship.update()
 
         # update bullets position
-        gf.update_bullets(bullets)
+        gf.update_bullets(ai_settings,screen,ship,aliens,bullets)
 
         # update aliens position
-        gf.update_aliens(ai_settings,aliens)
+        gf.update_aliens(ai_settings,ship,aliens)
         
         # manages screen and now bullets as well and now aliens fleet
         gf.update_screen(ai_settings,screen,ship,aliens,bullets)
