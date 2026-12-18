@@ -33,7 +33,7 @@ def check_keyup_events(event,ship):
     elif event.key == pygame.K_LEFT:
         ship.moving_left=False
 
-def check_events(ai_settings,screen,ship,bullets):
+def check_events(ai_settings,screen,stats,play_button,ship,aliens,bullets):
      """Respond to keypresses and mouse events."""
     # acesss the event through pygame.event.get()
      for event in pygame.event.get():
@@ -46,10 +46,34 @@ def check_events(ai_settings,screen,ship,bullets):
 
         elif event.type == pygame.KEYUP:
             check_keyup_events(event,ship)
+
+        # for button clicks
+        elif event.type == pygame.MOUSEBUTTONDOWN:
+            mouse_x,mouse_y=pygame.mouse.get_pos()
+            check_play_button(ai_settings,screen,stats,play_button,ship,aliens,bullets,mouse_x,mouse_y)
             
+def check_play_button(ai_settings,screen,stats,play_button,ship,aliens,bullets, mouse_x, mouse_y):
+    """Start a new game when the player clicks Play."""
+    # check if the point of the mouse click overlaps the region defined by the Play button’s rect
+    button_clicked=play_button.rect.collidepoint(mouse_x,mouse_y)
+    if button_clicked and not stats.game_active:
+        # Hide the mouse cursor.
+        pygame.mouse.set_visible(False)
+        
+        # Reset the game statistics.
+        stats.reset_stats()
+        stats.game_active=True
+
+        # Empty the list of aliens and bullets.
+        aliens.empty()
+        bullets.empty()
+
+        # Create a new fleet and center the ship.
+        create_fleet(ai_settings, screen, ship, aliens)
+        ship.center_ship()
 
 
-def update_screen(ai_settings,screen,ship,aliens,bullets):
+def update_screen(ai_settings,screen,stats,ship,aliens,bullets,play_button):
     """Update images on the screen and flip to the new screen."""
     # Redraw the screen during each pass through the loop.
     screen.fill(ai_settings.bg_color)
@@ -65,6 +89,11 @@ def update_screen(ai_settings,screen,ship,aliens,bullets):
 
     # display aliens fleet on screen
     aliens.draw(screen)
+
+    # Draw the play button if the game is inactive.
+    # draw after other elements so appear on top
+    if not stats.game_active:
+        play_button.draw_button()
 
     # make the most recently drawn screen visibile
     pygame.display.flip()
@@ -166,6 +195,8 @@ def ship_hit(ai_settings, stats, screen, ship, aliens, bullets):
         sleep(0.5)
     else:
         stats.game_active=False
+        # make cursor visible
+        pygame.mouse.set_visible(True)
 
 def check_aliens_bottom(ai_settings, stats, screen, ship, aliens, bullets):
     """Check if any aliens have reached the bottom of the screen."""
