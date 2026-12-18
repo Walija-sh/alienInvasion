@@ -44,3 +44,7 @@ class Ship():
         # blit(game_element_surface,position/location)
         self.screen.blit(self.image,self.rect)
 
+    def center_ship(self):
+        """Center the ship on the screen."""
+        self.rect.centerx=self.screen_rect.centerx
+

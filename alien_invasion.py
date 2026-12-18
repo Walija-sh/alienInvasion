@@ -3,6 +3,7 @@ from pygame.sprite import Group
 
 from settings import Settings
 from ship import Ship
+from game_stats import GameStats
 import game_functions as gf
 
 def run_game():
@@ -12,6 +13,9 @@ def run_game():
     # tuple to set dimensions of game window, create display window called screen
     screen=pygame.display.set_mode((ai_settings.screen_width,ai_settings.screen_height))
     pygame.display.set_caption('Alien Invasion')
+
+    # Create an instance to store game statistics.
+    stats=GameStats(ai_settings)
 
     # make a ship, not it loop cuz we dont wanna create instance again and again
     ship=Ship(ai_settings,screen)
@@ -31,14 +35,15 @@ def run_game():
         # watch for keyboard and mouse events and now spacebar event for bullets
         gf.check_events(ai_settings,screen,ship,bullets)
 
-        # manages ship position
-        ship.update()
+        if stats.game_active:
+            # manages ship position
+            ship.update()
 
-        # update bullets position
-        gf.update_bullets(ai_settings,screen,ship,aliens,bullets)
+            # update bullets position
+            gf.update_bullets(ai_settings,screen,ship,aliens,bullets)
 
-        # update aliens position
-        gf.update_aliens(ai_settings,ship,aliens)
+            # update aliens position
+            gf.update_aliens(ai_settings,stats,screen,ship,aliens,bullets)
         
         # manages screen and now bullets as well and now aliens fleet
         gf.update_screen(ai_settings,screen,ship,aliens,bullets)
