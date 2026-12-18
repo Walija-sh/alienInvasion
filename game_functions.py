@@ -57,6 +57,9 @@ def check_play_button(ai_settings,screen,stats,play_button,ship,aliens,bullets, 
     # check if the point of the mouse click overlaps the region defined by the Play button’s rect
     button_clicked=play_button.rect.collidepoint(mouse_x,mouse_y)
     if button_clicked and not stats.game_active:
+        # Reset the game settings.
+        ai_settings.initialize_dynamic_settings()
+
         # Hide the mouse cursor.
         pygame.mouse.set_visible(False)
         
@@ -124,6 +127,8 @@ def check_bullet_alien_collisions(ai_settings,screen,ship,aliens,bullets):
         # Destroy existing bullets and create new fleet.
         # empty removes remaining sprites from group
         bullets.empty()
+        # speed up game
+        ai_settings.increase_speed()
         create_fleet(ai_settings,screen,ship,aliens)
 
 def get_number_aliens_x(ai_settings,alien_width):
