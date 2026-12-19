@@ -1,9 +1,11 @@
 import pygame
+from pygame.sprite import Sprite
 
-class Ship():
+class Ship(Sprite):
     """Initialize the ship and set its starting position."""
     #  self ref and screen where we will draw ship
     def __init__(self,ai_settings,screen):
+        super().__init__()
         self.screen=screen
         self.ai_settings=ai_settings
 

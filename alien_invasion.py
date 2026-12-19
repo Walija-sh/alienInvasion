@@ -5,6 +5,7 @@ from settings import Settings
 from ship import Ship
 from game_stats import GameStats
 from button import Button
+from scoreboard import Scoreboard
 import game_functions as gf
 
 def run_game():
@@ -18,8 +19,9 @@ def run_game():
     # Make the Play button.
     play_button=Button(ai_settings,screen,'Play')
 
-    # Create an instance to store game statistics.
+    # Create an instance to store game statistics. and create a scoreboard
     stats=GameStats(ai_settings)
+    sb=Scoreboard(ai_settings,screen,stats)
 
     # make a ship, not it loop cuz we dont wanna create instance again and again
     ship=Ship(ai_settings,screen)
@@ -37,19 +39,19 @@ def run_game():
     # start the main loop for the game
     while True:
         # watch for keyboard and mouse events and now spacebar event for bullets
-        gf.check_events(ai_settings,screen,stats,play_button,ship,aliens,bullets)
+        gf.check_events(ai_settings,screen,stats,sb,play_button,ship,aliens,bullets)
 
         if stats.game_active:
             # manages ship position
             ship.update()
 
             # update bullets position
-            gf.update_bullets(ai_settings,screen,ship,aliens,bullets)
+            gf.update_bullets(ai_settings,screen,stats,sb,ship,aliens,bullets)
 
             # update aliens position
-            gf.update_aliens(ai_settings,stats,screen,ship,aliens,bullets)
+            gf.update_aliens(ai_settings, screen,stats,sb, ship, aliens, bullets)
         
         # manages screen and now bullets as well and now aliens fleet
-        gf.update_screen(ai_settings,screen,stats,ship,aliens,bullets,play_button)
+        gf.update_screen(ai_settings,screen,stats,sb,ship,aliens,bullets,play_button)
 
 run_game()
